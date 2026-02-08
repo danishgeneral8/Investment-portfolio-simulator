@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Investment Portfolio Simulator</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+<div class="container">
+
+    <h1>📊 Investment Portfolio Simulator</h1>
+
+    <div class="input-grid">
+
+        <div>
+            <label>Initial Investment (&#8377;)</label>
+            <input type="number" id="initial" value="100000">
+        </div>
+
+        <div>
+            <label>Monthly SIP (&#8377;)</label>
+            <input type="number" id="sip" value="1000">
+        </div>
+
+        <div>
+            <label>Investment Duration (Years)</label>
+            <input type="number" id="years" value="10">
+        </div>
+
+        <div>
+            <label>Asset Allocation</label>
+            <select id="allocation">
+                <option value="8">Conservative (8%)</option>
+                <option value="12" selected>Balanced (12%)</option>
+                <option value="15">Aggressive (15%)</option>
+            </select>
+        </div>
+
+        <button id="simulateBtn">Simulate</button>
+
+    </div>
+
+    <div class="results">
+
+        <div class="card">
+            <h3>Total SIP Invested</h3>
+            <p id="sipInvested">&#8377; 0</p>
+        </div>
+
+        <div class="card">
+            <h3>SIP Final Value</h3>
+            <p id="sipValue">&#8377; 0</p>
+        </div>
+
+        <div class="card">
+            <h3>Lump Sum Final Value</h3>
+            <p id="lumpValue">&#8377; 0</p>
+        </div>
+
+        <div class="card highlight">
+            <h3>Winning Strategy</h3>
+            <p id="winner">-</p>
+        </div>
+
+    </div>
+
+    <div class="chart-box">
+        <canvas id="growthChart"></canvas>
+    </div>
+
+    <div class="table-box">
+        <h2>Year-wise SIP Breakdown</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>Year</th>
+                    <th>Total Invested</th>
+                    <th>Portfolio Value</th>
+                </tr>
+            </thead>
+            <tbody id="tableBody"></tbody>
+        </table>
+    </div>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
+
